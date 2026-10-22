@@ -1,12 +1,16 @@
 ---
 name: william-android-successor-handoff
-description: Preserve self-evolution continuity for Pi coding-agent sessions on William’s Android/Termux Ilex device. Use at the beginning of local infrastructure, Chronicle, Medicine Wheel, composition, service, installation, or upgrade work; and at the end of a loop when discoveries, changes, versions, paths, health checks, failures, or open tensions must be left for the successor agent.
+description: Preserve self-evolution continuity for substantive Pi coding-agent sessions on William’s Android/Termux Ilex device. Use at the beginning of local infrastructure, Chronicle, Medicine Wheel, composition, service, installation, or upgrade work; and at the end of a loop when discoveries, changes, versions, paths, health checks, failures, or open tensions must be left for the successor agent. Do not use for routine bounded shell or Git commands with an explicit scope and postcondition.
 compatibility: William’s Android Termux host (Ilex); uses local Git, npm, tmux, Medicine Wheel, and Miadi Chronicle paths.
 ---
 
 # William’s Android Pi Successor Handoff
 
 This skill belongs to agent work on **William’s Android machine**, relationally named **Ilex**. Its purpose is small: let the next agent begin from witnessed reality instead of rediscovering the device or trusting stale assumptions.
+
+## Bounded-command exception
+
+A routine shell or Git command with explicit scope and a clear postcondition is not a matching loop. Do not read `STATE.md`, survey unrelated repositories, or create a successor entry for it. Follow `~/CLAUDE.local.md` literal-command mode: preserve the named work, report a blocker plainly, and stop rather than escalating into an improvised recovery procedure.
 
 ## Start of a matching loop
 
