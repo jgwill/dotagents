@@ -1,5 +1,9 @@
 # Ilex successor state
 
+## MANUAL Update by Guillaume
+* We are transitionning the deployed on Ilex  `/data/data/com.termux/files/home/` with repo jgwill/eury , therefore this william-android-successor-handoff skill will have to consider that in whatever we do...
+
+## arch
 Last witnessed: 2026-08-05, Pi session `019fcfce-2833-756c-a584-0f05d95ea3a5`.
 
 ## Identity and landmarks
