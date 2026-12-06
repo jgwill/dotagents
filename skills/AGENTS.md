@@ -82,3 +82,15 @@
 * **MMOT:** 
   
 deep-research-foundations/ is being developped into /usr/local/src/mightyeagle/skills/
+
+### `miadi-review`
+* **STATUS:** Migrated here from jgwill/Miadi `packages/review-service/skills/` on 2026-11-28 — this repository is now its location (jgwill/dotagents#43; companion jgwill/Miadi#1117). Step 1 of 3 of the Miadi review process: create, import and version reviews in the Miadi Review Service. Since 2026-12-06 the factory's `packages/review-service/skills/<skill>` folders are symbolic links to this checkout, made on each host by `packages/review-service/skills/link-to-dotagents.sh` (jgwill/Miadi#1118, Episode 590).
+* **MMOT:** A musical kind of review is to be proposed on top of this skill, working with the service as it is.
+
+### `miadi-review-academic-fields`
+* **STATUS:** Migrated here with `miadi-review` on 2026-11-28 (jgwill/dotagents#43). Step 2 of 3: correct and academically ground a published review.
+* **MMOT:**
+
+### `miadi-review-internal-usage`
+* **STATUS:** Migrated here with `miadi-review` on 2026-11-28 (jgwill/dotagents#43). Step 3 of 3: relate a review to other reviews, teams and packages.
+* **MMOT:**
