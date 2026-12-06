@@ -13,11 +13,24 @@
 
 import { createRequire } from "node:module"
 import { readFileSync, writeFileSync, existsSync } from "node:fs"
-import { dirname, resolve } from "node:path"
+import { dirname, join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 
+// The script lives in jgwill/dotagents (~/.agents/skills/miadi-review). The app whose key
+// and modules it uses is the factory's packages/review-service/app: named by
+// MIADI_REVIEW_SERVICE_ROOT, or reached through the factory link the script was run by
+// (packages/review-service/skills/miadi-review -> ~/.agents/skills/miadi-review).
 const here = dirname(fileURLToPath(import.meta.url))
-const app = resolve(here, "../../../app")
+const candidates = [
+  process.env.MIADI_REVIEW_SERVICE_ROOT && join(process.env.MIADI_REVIEW_SERVICE_ROOT, "app"),
+  process.argv[1] && resolve(dirname(process.argv[1]), "../../../app"),
+  resolve(here, "../../../app"),
+].filter(Boolean)
+const app = candidates.find((dir) => existsSync(join(dir, "package.json")))
+if (!app) {
+  console.error(`transcribe-video: no review-service app found. Set MIADI_REVIEW_SERVICE_ROOT to the factory's packages/review-service, or run the script through packages/review-service/skills/miadi-review. Looked in: ${candidates.join(", ")}`)
+  process.exit(2)
+}
 const req = createRequire(resolve(app, "package.json"))
 const { createGoogleGenerativeAI } = req("@ai-sdk/google")
 const { generateText } = req("ai")

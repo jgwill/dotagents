@@ -175,7 +175,7 @@ A review summarises, and the transcript the service keeps does not single out th
 node packages/review-service/skills/miadi-review/scripts/transcribe-video.mjs 'https://youtu.be/<id>' <vessel>/captures/<stem>/transcription-gemini.txt --speaker "William"
 ```
 
-- It uses the app's own Gemini key and modules from `app/.env.local` and `app/node_modules`, and returns in seconds.
+- It uses the factory app's own Gemini key and modules from `packages/review-service/app/.env.local` and `app/node_modules`, and returns in seconds. Run it from the factory root, through the link `packages/review-service/skills/miadi-review`, or set `MIADI_REVIEW_SERVICE_ROOT` to the factory's `packages/review-service`.
 - It writes the speaker's words verbatim with timestamps. A read or synthetic voice appears only as `[script read: …]`.
 - **Why dictation leaves silence.** William, 2026-11-07: dictating on his iPhone while it captures audio has stopped all audio from being captured, including the agent's playback. He does not know whether a recent iOS changed that, so measure each new recording.
 - **A spoken line is not proof of a voice.** The model can read dictated words off the screen and credit them to the speaker. On 2026-11-07 it credited William with eight passages where the published audio peaks at -91 dB. Before saying a person's voice is on the record, measure the audio at a credited moment against a control (`ffmpeg -af volumedetect` on a short section).
