@@ -360,6 +360,14 @@ At the snapshot, the Chronicle had pre-existing live JSONL store changes and an 
 - **Failed or deferred:** the superseded Mia-account copy was not deleted without explicit instruction.
 - **Next safe move:** work from `/home/gmusic/4abies/`; remove the earlier Mia-account copy only if William explicitly requests it.
 
+## 2026-10-24 — Gaia-side Ilex recovery watchdog
+
+- **Found:** after Gaia restarted, its kernel detected the Pixel, then lost USB enumeration during host suspend/resume. When ADB returned, Android still had 27 days uptime and 91% battery; the old battery-shutdown boot-reason property was historical, not evidence of an overnight phone shutdown. Discovery-only Tailscale ping answered even with Android's VPN absent, while normal ping/SSH failed. VPN activation did not complete behind the keyguard despite unlocked boot storage.
+- **Changed:** Gaia's `linux_migration/ilex/` now provides a bounded, noninteractive recovery watchdog and installer. System `ilex-watchdog.timer` checks at boot and every minute as the existing ADB account. Scripts are deployed under `/usr/local/libexec/ilex/`; the private PIN stays outside Git. Checks use ICMP, wait for Android boot completion, verify storage/Wi-Fi/Termux/sshd, and reconnect the VPN when needed. Failed/interrupted automatic PIN input leaves a persistent retry guard. No Android source, service profiles or bootloader settings were changed.
+- **Verified:** the 18:24:38–18:24:58 systemd run unlocked the display, restored the VPN, passed ICMP and completed successfully. SSH over Tailscale worked; Medicine Wheel and Forgewright health plus all five recorder/studio roots returned HTTP 200. Full-profile portal/workbench tmux sessions and watchdogs were already running. Medicine Wheel reports app 0.25.0 / MCP 4.25.0; Forgewright reports 0.2.0. All portal roots were subsequently verified HTTP 200 over their correct HTTP/HTTPS schemes; later timer cycles remained healthy. All 19 hardware-free regression tests pass, deployed scripts match source, and Gaia commit `47c3f63` is pushed to `origin/main`.
+- **Failed or deferred:** a one-time targeted host USB-port re-enable did not restore enumeration; software recovery could only proceed once ADB returned. Automatic Android power-on after actual shutdown remains untested and is separate from initialization after boot. No forced reboot/power-off or bootloader modification was performed by the agent.
+- **Next safe move:** observe Gaia with `journalctl -u ilex-watchdog.service` and the private `~/.local/state/ilex/health` receipt. Investigate power-on-on-charge support only as a separately authorized hardware/bootloader task; do not infer it from this successful recovery.
+
 ## 2026-08-27 — Episode shelf search refinement deployed
 
 - **Found:** the Episode Recorder shelf indexed numeric `97` but not its padded Chronicle identity `097`, and omitted the canonical folder slug/path from its search corpus.
